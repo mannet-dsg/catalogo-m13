@@ -1,6 +1,11 @@
 /* ==========================
    SOPORTE DIGITAL M13 v2.0
+   Adaptable: celular, tablet y computadora
    ========================== */
+
+*{
+    box-sizing:border-box;
+}
 
 body{
     margin:0;
@@ -29,6 +34,8 @@ body{
 header{
     text-align:center;
     padding:20px;
+    max-width:900px;
+    margin:0 auto;
 }
 
 header h1{
@@ -47,10 +54,11 @@ header p{
 
 section{
     background:#0c2555;
-    margin:25px 0;
+    margin:25px auto;
     padding:25px;
     border-radius:20px;
     box-shadow:0 6px 18px rgba(0,0,0,.30);
+    max-width:1100px;
 }
 
 section h2{
@@ -83,6 +91,12 @@ section h2{
     line-height:1.6;
 }
 
+.card img{
+    max-width:100%;
+    height:auto;
+    border-radius:12px;
+}
+
 /* Botones */
 
 button,
@@ -112,7 +126,8 @@ footer{
     text-align:center;
     padding:30px 20px;
     border-radius:20px;
-    margin-top:40px;
+    margin:40px auto 0;
+    max-width:1100px;
 }
 
 footer h3{
@@ -164,13 +179,35 @@ footer h3{
     font-size:30px;
     box-shadow:0 6px 18px rgba(0,0,0,.35);
     transition:.3s;
+    z-index:100;
 }
 
 .whatsapp-float:hover{
     transform:scale(1.08);
 }
 
-/* Responsive */
+/* Acordeones */
+
+.contenido-acordeon{
+    display:none;
+    margin-top:20px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,0.2);
+}
+
+.contenido-acordeon button{
+    display:block;
+    width:100%;
+    margin:10px 0;
+}
+
+.titulo-acordeon{
+    cursor:pointer;
+}
+
+/* ==========================
+   Celular
+   ========================== */
 
 @media(max-width:600px){
 
@@ -186,16 +223,83 @@ footer h3{
         padding:18px;
     }
 
-}
-.contenido-acordeon{
-display:none;
-margin-top:20px;
-padding-top:15px;
-border-top:1px solid rgba(255,255,255,0.2);
+    header h1{
+        font-size:1.7rem;
+    }
+
 }
 
-.contenido-acordeon button{
-display:block;
-width:100%;
-margin:10px 0;
+/* ==========================
+   Tablet
+   ========================== */
+
+@media(min-width:601px){
+
+    body{
+        padding:30px;
+    }
+
+    .logo img{
+        width:260px;
+    }
+
+    header h1{
+        font-size:2.6rem;
+    }
+
+    header p{
+        font-size:1.1rem;
+    }
+
+    section{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:20px;
+        align-items:start;
+    }
+
+    section h2,
+    section > p{
+        grid-column:1 / -1;
+    }
+
+    .card{
+        margin-top:0;
+        height:100%;
+    }
+
+}
+
+/* ==========================
+   Computadora
+   ========================== */
+
+@media(min-width:1024px){
+
+    body{
+        padding:40px;
+    }
+
+    .logo img{
+        width:300px;
+    }
+
+    header h1{
+        font-size:3.2rem;
+    }
+
+    header p{
+        font-size:1.2rem;
+    }
+
+    section{
+        padding:35px;
+        gap:25px;
+    }
+
+    /* Servicios: tres tarjetas en una fila */
+    section:first-of-type{
+        grid-template-columns:repeat(3,1fr);
+    }
+
 }
