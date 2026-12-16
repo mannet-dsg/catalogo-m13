@@ -11,7 +11,9 @@ body{
     margin:0;
     padding:20px;
     font-family:Arial,sans-serif;
-    background:#071a3d;
+    background:linear-gradient(160deg,#0a2a4a 0%,#0b3d5c 45%,#065f5b 100%);
+    background-attachment:fixed;
+    min-height:100vh;
     color:#ffffff;
 }
 
@@ -40,12 +42,12 @@ header{
 
 header h1{
     margin:0;
-    color:#35bdfd;
+    color:#2ee6c8;
     font-size:2rem;
 }
 
 header p{
-    color:#d8e7ff;
+    color:#d9f6ef;
     margin-top:10px;
     line-height:1.6;
 }
@@ -53,7 +55,8 @@ header p{
 /* Secciones */
 
 section{
-    background:#0c2555;
+    background:rgba(10,58,82,.72);
+    border:1px solid rgba(46,230,200,.28);
     margin:25px auto;
     padding:25px;
     border-radius:20px;
@@ -63,14 +66,15 @@ section{
 
 section h2{
     text-align:center;
-    color:#35bdfd;
+    color:#2ee6c8;
     margin-top:0;
 }
 
 /* Tarjetas */
 
 .card{
-    background:#102a5c;
+    background:rgba(16,84,104,.78);
+    border:1px solid rgba(46,230,200,.35);
     padding:20px;
     margin-top:18px;
     border-radius:18px;
@@ -84,7 +88,7 @@ section h2{
 
 .card h3{
     margin-top:0;
-    color:#35bdfd;
+    color:#2ee6c8;
 }
 
 .card p{
@@ -106,7 +110,7 @@ button,
     padding:12px 22px;
     border:none;
     border-radius:12px;
-    background:#35bdfd;
+    background:linear-gradient(90deg,#14b8a6,#22c55e);
     color:#fff;
     text-decoration:none;
     font-weight:bold;
@@ -116,13 +120,14 @@ button,
 
 button:hover,
 .btn:hover{
-    background:#2196d3;
+    background:linear-gradient(90deg,#0d9488,#16a34a);
 }
 
 /* Footer */
 
 footer{
-    background:#0b1d3a;
+    background:rgba(6,47,64,.85);
+    border:1px solid rgba(46,230,200,.25);
     text-align:center;
     padding:30px 20px;
     border-radius:20px;
@@ -192,7 +197,7 @@ footer h3{
     display:none;
     margin-top:20px;
     padding-top:15px;
-    border-top:1px solid rgba(255,255,255,0.2);
+    border-top:1px solid rgba(46,230,200,.35);
 }
 
 .contenido-acordeon button{
@@ -303,3 +308,9 @@ footer h3{
     }
 
 }
+
+/* Identidad azul-turquesa 2026-12-16 */
+a{color:#2ee6c8;}
+.btn{color:#ffffff;}
+input,textarea,select{background:rgba(255,255,255,.95);color:#06303a;border:1px solid rgba(46,230,200,.5);border-radius:10px;padding:10px;width:100%;margin:6px 0 12px;}
+.volver{color:#2ee6c8 !important;}
