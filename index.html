@@ -68,6 +68,16 @@
 </section>
 
 <section>
+<h2>Cómo trabajamos</h2>
+<div class="card">
+<p><strong>1.</strong> Nos cuentas por WhatsApp qué necesitas.<br>
+<strong>2.</strong> Te decimos con honestidad si te conviene.<br>
+<strong>3.</strong> Propuesta clara: qué incluye y cuándo se entrega.<br>
+<strong>4.</strong> Entregamos funcionando y te enseñamos a usarlo.</p>
+</div>
+</section>
+
+<section>
 <h2>Trabajos realizados</h2>
 
 <div class="card">
@@ -94,19 +104,10 @@
 </div>
 </section>
 
-<section>
-<h2>Cómo trabajamos</h2>
-<div class="card">
-<p><strong>1.</strong> Nos cuentas por WhatsApp qué necesitas.<br>
-<strong>2.</strong> Te decimos con honestidad si te conviene.<br>
-<strong>3.</strong> Propuesta clara: qué incluye y cuándo se entrega.<br>
-<strong>4.</strong> Entregamos funcionando y te enseñamos a usarlo.</p>
-</div>
-</section>
 
 <section>
 <h2>Precios de referencia</h2>
-<p style="text-align:center;">El precio final depende de tu proyecto. Cotización por WhatsApp, sin compromiso.</p>
+<p style="text-align:center;">Son precios de referencia para que te des una idea. El precio final se cotiza según tu proyecto, por WhatsApp y sin compromiso.</p>
 
 <div class="card">
 <h3>🌐 Páginas Web</h3>
@@ -154,6 +155,28 @@
 </div>
 </section>
 
+<section>
+<h2>Pide tu cotización</h2>
+<div class="card">
+<p>Cuéntanos qué necesitas y te respondemos por WhatsApp.</p>
+<label>Nombre<br><input id="cot-nombre" type="text" placeholder="Tu nombre" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;"></label>
+<label>Número de WhatsApp<br><input id="cot-numero" type="tel" placeholder="Tu número" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;"></label>
+<label>Correo (opcional)<br><input id="cot-correo" type="email" placeholder="Tu correo" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;"></label>
+<label>¿Qué necesitas?<br><textarea id="cot-desc" rows="4" placeholder="Describe tu proyecto o problema" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;"></textarea></label>
+<div style="text-align:center;"><button class="btn" type="button" onclick="enviarCotizacion()">Enviar por WhatsApp</button></div>
+</div>
+</section>
+
+<section>
+<h2>Déjanos tu pregunta o comentario</h2>
+<div class="card">
+<p>¿Tienes una duda? Escríbela y te respondemos por WhatsApp.</p>
+<label>Nombre (opcional)<br><input id="pre-nombre" type="text" placeholder="Tu nombre" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;"></label>
+<label>Tu pregunta o comentario<br><textarea id="pre-texto" rows="4" placeholder="Escribe tu duda" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;"></textarea></label>
+<div style="text-align:center;"><button class="btn" type="button" onclick="enviarPregunta()">Enviar por WhatsApp</button></div>
+</div>
+</section>
+
 <footer>
 <h3>Soporte Digital M13</h3>
 <p>Soluciones digitales, soporte técnico y presencia online.</p>
@@ -176,5 +199,27 @@
 <script src="datos/servicios.js"></script>
 <script src="componentes/acordeones.js"></script>
 <script src="app.js"></script>
+<script>
+function enviarCotizacion(){
+var n=document.getElementById('cot-nombre').value.trim();
+var num=document.getElementById('cot-numero').value.trim();
+var c=document.getElementById('cot-correo').value.trim();
+var d=document.getElementById('cot-desc').value.trim();
+var m='Hola, quiero una cotización en Soporte Digital M13.';
+if(n)m+='\nNombre: '+n;
+if(num)m+='\nMi WhatsApp: '+num;
+if(c)m+='\nCorreo: '+c;
+if(d)m+='\nNecesito: '+d;
+window.open('https://wa.me/5215624638834?text='+encodeURIComponent(m),'_blank');
+}
+function enviarPregunta(){
+var n=document.getElementById('pre-nombre').value.trim();
+var t=document.getElementById('pre-texto').value.trim();
+var m='Hola, tengo una pregunta para Soporte Digital M13.';
+if(n)m+='\nNombre: '+n;
+if(t)m+='\nPregunta: '+t;
+window.open('https://wa.me/5215624638834?text='+encodeURIComponent(m),'_blank');
+}
+</script>
 </body>
 </html>
