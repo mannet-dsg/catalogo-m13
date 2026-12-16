@@ -21,13 +21,7 @@ body{
     min-height:100dvh;
     background-color:#071a3d;
     overscroll-behavior-y:none;
-    background-image:
-        linear-gradient(rgba(46,230,200,.14) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(46,230,200,.14) 1px, transparent 1px),
-        radial-gradient(circle, rgba(46,230,200,.35) 2px, transparent 2.5px);
-    background-size:72px 72px, 72px 72px, 72px 72px;
-    background-position:0 0, 0 0, 36px 36px;
-    background-attachment:scroll;
+    /* Las lineas de circuitos y lucecitas las dibuja fondo.js en un canvas fijo */
     color:#ffffff;
 }
 
@@ -318,4 +312,16 @@ footer h3{
         grid-template-columns:repeat(3,1fr);
     }
 
+}
+
+/* Fondo animado de circuitos: fijo, detras del contenido, sin bloquear toques */
+#fondo-circuitos{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+}
+.logo, header, section, footer{
+    position:relative;
+    z-index:1;
 }
