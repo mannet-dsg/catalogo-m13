@@ -53,9 +53,26 @@ function iniciarServicio(config){
 
         });
 
+        if(indice > 0){
+            html += `
+                <button class="opcion volver" type="button">
+                    ← Volver
+                </button>
+            `;
+        }
+
         contenedor.innerHTML = html;
 
-        contenedor.querySelectorAll(".opcion").forEach(boton=>{
+        const botonVolver = contenedor.querySelector(".volver");
+        if(botonVolver){
+            botonVolver.addEventListener("click",function(){
+                indice--;
+                respuestas.pop();
+                mostrarPregunta();
+            });
+        }
+
+        contenedor.querySelectorAll(".opcion:not(.volver)").forEach(boton=>{
 
             boton.addEventListener("click",function(){
 
@@ -83,12 +100,22 @@ function iniciarServicio(config){
                     });
 
                     resumen += `
+                        <button class="opcion volver" type="button">
+                            ← Volver
+                        </button>
                         <button id="whatsapp-${config.id}">
                             📲 Enviar por WhatsApp
                         </button>
                     `;
 
                     contenedor.innerHTML = resumen;
+
+                    contenedor.querySelector(".volver")
+                    .addEventListener("click",function(){
+                        indice = servicios[config.id].preguntas.length - 1;
+                        respuestas.pop();
+                        mostrarPregunta();
+                    });
 
                     document
                     .getElementById(`whatsapp-${config.id}`)
