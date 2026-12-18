@@ -1,4 +1,4 @@
-console.log("ACORDEONES V3 CARGADO");
+console.log("ACORDEONES V4 CARGADO");
 const configuracion = [
     {
         id: "web",
@@ -65,7 +65,8 @@ function iniciarServicio(config){
 
         const botonVolver = contenedor.querySelector(".volver");
         if(botonVolver){
-            botonVolver.addEventListener("click",function(){
+            botonVolver.addEventListener("click",function(evento){
+                evento.stopPropagation();
                 indice--;
                 respuestas.pop();
                 mostrarPregunta();
@@ -74,7 +75,8 @@ function iniciarServicio(config){
 
         contenedor.querySelectorAll(".opcion:not(.volver)").forEach(boton=>{
 
-            boton.addEventListener("click",function(){
+            boton.addEventListener("click",function(evento){
+                evento.stopPropagation();
 
                 respuestas.push(this.dataset.opcion);
 
@@ -111,7 +113,8 @@ function iniciarServicio(config){
                     contenedor.innerHTML = resumen;
 
                     contenedor.querySelector(".volver")
-                    .addEventListener("click",function(){
+                    .addEventListener("click",function(evento){
+                        evento.stopPropagation();
                         indice = servicios[config.id].preguntas.length - 1;
                         respuestas.pop();
                         mostrarPregunta();
@@ -119,7 +122,8 @@ function iniciarServicio(config){
 
                     document
                     .getElementById(`whatsapp-${config.id}`)
-                    .addEventListener("click",function(){
+                    .addEventListener("click",function(evento){
+                        evento.stopPropagation();
 
                         let mensaje = `Hola, me interesa el servicio de ${servicios[config.id].titulo}.\n\n`;
 
@@ -183,16 +187,18 @@ function iniciarServicio(config){
         if(conMouse.matches) cerrar();
     });
 
-    // Celular / toque: tocar la tarjeta abre y cierra.
-    // Tocar las opciones de adentro no cierra el acordeón.
+    // Celular / toque: tocar la tarjeta abre. Ya abierto, seleccionar
+    // preguntas/opciones nunca cierra (esos botones detienen la propagación
+    // y además aquí se ignora todo lo que no sea el encabezado).
+    // Solo tocar el encabezado/letras de la tarjeta cierra.
     tarjeta.addEventListener("click", function(evento){
         if(evento.target.closest(".contenido-acordeon")) return;
         if(conMouse.matches){
             abrir();
-        }else if(abierto){
-            cerrar();
-        }else{
+        }else if(!abierto){
             abrir();
+        }else if(evento.target.closest(".titulo-acordeon")){
+            cerrar();
         }
     });
 
