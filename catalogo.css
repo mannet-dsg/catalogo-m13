@@ -31,6 +31,9 @@ body.tema-productos .producto-visual{color:#20312a}
 .precio{font-size:1.65rem;font-weight:bold;color:var(--accent);margin:auto 0 4px}
 .producto .btn{text-align:center;background:#25d366;color:#052b16}
 .producto .btn:hover{background:#1eb85a}
+/* Hub de catálogos: Ver catálogo en azul M13; WhatsApp dentro de cada catálogo sigue verde */
+.producto .btn.btn-m13{background:#35bdfd;color:#fff}
+.producto .btn.btn-m13:hover{background:#2196d3}
 .confianza{max-width:1100px;margin:0 auto 24px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;text-align:center;position:relative;z-index:1}
 .confianza h2{color:var(--accent);margin-top:0}
 .confianza-grid{display:grid;gap:14px}
