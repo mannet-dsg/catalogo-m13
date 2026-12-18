@@ -145,25 +145,57 @@ function iniciarServicio(config){
 
     }
 
-    titulo.addEventListener("click",function(){
+    // Título original con su emoji: solo cambia la flecha, el icono nunca se pierde
+    const tituloBase = titulo.textContent.replace(/[\u25B2\u25BC]\s*$/, "").trim();
+    let abierto = false;
+    let iniciado = false;
 
-        if(contenido.style.display==="block"){
-
-            contenido.style.display="none";
-            titulo.innerHTML=`${servicios[config.id].titulo} ▼`;
-
-        }else{
-
-            contenido.style.display="block";
-            titulo.innerHTML=`${servicios[config.id].titulo} ▲`;
-
-            indice=0;
-            respuestas=[];
-
+    function abrir(){
+        if(abierto) return;
+        abierto = true;
+        contenido.style.display = "block";
+        titulo.textContent = tituloBase + " \u25B2";
+        tarjeta.setAttribute("aria-expanded", "true");
+        if(!iniciado){
+            iniciado = true;
+            indice = 0;
+            respuestas = [];
             mostrarPregunta();
-
         }
+    }
 
+    function cerrar(){
+        if(!abierto) return;
+        abierto = false;
+        contenido.style.display = "none";
+        titulo.textContent = tituloBase + " \u25BC";
+        tarjeta.setAttribute("aria-expanded", "false");
+    }
+
+    const conMouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    // Computadora: al pasar el mouse sobre la tarjeta se despliega,
+    // al quitarlo se cierra. Se puede interactuar con las opciones.
+    tarjeta.addEventListener("mouseenter", function(){
+        if(conMouse.matches) abrir();
+    });
+    tarjeta.addEventListener("mouseleave", function(){
+        if(conMouse.matches) cerrar();
     });
 
+    // Celular / toque: tocar la tarjeta abre y cierra.
+    // Tocar las opciones de adentro no cierra el acordeón.
+    tarjeta.addEventListener("click", function(evento){
+        if(evento.target.closest(".contenido-acordeon")) return;
+        if(conMouse.matches){
+            abrir();
+        }else if(abierto){
+            cerrar();
+        }else{
+            abrir();
+        }
+    });
+
+    tarjeta.style.cursor = "pointer";
+    tarjeta.setAttribute("aria-expanded", "false");
 }
