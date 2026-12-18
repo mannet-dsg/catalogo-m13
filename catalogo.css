@@ -1,29 +1,43 @@
-.volver{display:inline-block;margin:10px 0 0;color:#fff;text-decoration:none;font-weight:bold;position:relative;z-index:1}
+/* Catálogos: misma estructura, identidad propia por negocio.
+   El azul M13 solo queda en el hub (catalogos.html, sin clase de tema). */
+body{--bg:#071a3d;--panel:rgba(12,37,85,.92);--card:#102a5c;--ink:#ffffff;--muted:#d8e7ff;--accent:#35bdfd;--accent-soft:rgba(53,189,253,.18);--line:rgba(53,189,253,.4);--input:#071a3d;--visual:radial-gradient(circle at 25% 20%,rgba(53,189,253,.75),transparent 34%),linear-gradient(145deg,#0c3f7d,#071a3d);--radius:20px}
+body.tema-perfumes{--bg:#17121f;--panel:#241a30;--card:#2b1f3a;--ink:#f7efe2;--muted:#d9c9b8;--accent:#c9a35c;--accent-soft:rgba(201,163,92,.18);--line:rgba(201,163,92,.45);--input:#17121f;--visual:linear-gradient(145deg,#3a2a4d,#17121f);--radius:8px;background:#17121f;font-family:Georgia,'Times New Roman',serif}
+body.tema-postres{--bg:#fff3e4;--panel:#fffaf2;--card:#ffffff;--ink:#4a2c17;--muted:#7a5a40;--accent:#c96f2e;--accent-soft:#fde8d2;--line:#f0d3ae;--input:#ffffff;--visual:radial-gradient(circle at 25% 20%,#ffd9a8,transparent 40%),linear-gradient(145deg,#f4a259,#bc4b26);--radius:26px;background:#fff3e4}
+body.tema-helados{--bg:#fff0f6;--panel:#ffffff;--card:#ffffff;--ink:#5b2a4a;--muted:#8a5a76;--accent:#e7548c;--accent-soft:#ffe0ec;--line:#f6c6da;--input:#fff7fa;--visual:radial-gradient(circle at 25% 20%,#bde0fe,transparent 42%),linear-gradient(145deg,#ffc8dd,#ff8fab);--radius:30px;background:#fff0f6}
+body.tema-tenis{--bg:#111111;--panel:#1b1b1b;--card:#1e1e1e;--ink:#f5f5f5;--muted:#c9c9c9;--accent:#d8ff3e;--accent-soft:rgba(216,255,62,.14);--line:#3a3a3a;--input:#111111;--visual:linear-gradient(145deg,#2b2b2b,#111);--radius:6px;background:#111111}
+body.tema-productos{--bg:#f4f6f3;--panel:#ffffff;--card:#ffffff;--ink:#20312a;--muted:#5c6f66;--accent:#2e7d5b;--accent-soft:#e2efe7;--line:#cfddd3;--input:#ffffff;--visual:linear-gradient(145deg,#dcefe2,#b7d8c2);--radius:14px;background:#f4f6f3}
+body[class*="tema-"]{color:var(--ink)}
+.volver{display:inline-block;margin:10px 0 0;color:var(--ink);text-decoration:none;font-weight:bold;position:relative;z-index:1}
 .catalogo-hero{max-width:1100px;margin:0 auto;text-align:center;padding:28px 20px 8px;position:relative;z-index:1}
-.catalogo-hero h1{color:#35bdfd;font-size:2.6rem;margin:0 0 10px}
-.catalogo-hero p{color:#d8e7ff;line-height:1.6;max-width:760px;margin:0 auto}
-.demo-aviso{display:inline-block;margin-top:14px;padding:7px 14px;border:1px solid #35bdfd;border-radius:999px;color:#bfeaff;font-size:.9rem}
-.catalogo-tools{max-width:1100px;margin:18px auto 0;padding:18px;background:rgba(12,37,85,.92);border-radius:18px;position:relative;z-index:1}
-.catalogo-tools input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(53,189,253,.55);background:#071a3d;color:#fff;font-size:1rem}
+.marca-negocio{letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;font-weight:bold;color:var(--accent);margin:0 0 8px}
+.catalogo-hero h1{color:var(--accent);font-size:2.6rem;margin:0 0 10px}
+.catalogo-hero p{color:var(--muted);line-height:1.6;max-width:760px;margin:0 auto}
+.demo-aviso{display:inline-block;margin-top:14px;padding:7px 14px;border:1px solid var(--accent);border-radius:999px;color:var(--muted);font-size:.9rem}
+.catalogo-tools{max-width:1100px;margin:18px auto 0;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;position:relative;z-index:1}
+.catalogo-tools input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--ink);font-size:1rem}
 .filtros{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.filtro{margin:0;padding:10px 16px;border-radius:999px;background:#102a5c;border:1px solid rgba(53,189,253,.45)}
-.filtro.activo{background:#35bdfd;color:#04203d}
+.filtro{margin:0;padding:10px 16px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.filtro.activo{background:var(--accent);color:#fff}
+body.tema-tenis .filtro.activo{color:#111}
 .catalogo-grid{max-width:1100px;margin:22px auto;padding:0;background:transparent;box-shadow:none;display:grid;grid-template-columns:1fr;gap:20px;position:relative;z-index:1}
-.producto{background:#102a5c;border:1px solid rgba(53,189,253,.28);border-radius:20px;padding:18px;box-shadow:0 8px 22px rgba(0,0,0,.28);display:flex;flex-direction:column}
+.producto{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 22px rgba(0,0,0,.16);display:flex;flex-direction:column}
 .producto img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
-.producto-visual{aspect-ratio:1/1;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font-size:1.55rem;font-weight:bold;color:#fff;background:radial-gradient(circle at 25% 20%,rgba(53,189,253,.75),transparent 34%),linear-gradient(145deg,#0c3f7d,#071a3d);border:1px solid rgba(53,189,253,.4)}
-.etiqueta{align-self:flex-start;margin:14px 0 4px;padding:5px 10px;border-radius:999px;background:rgba(53,189,253,.18);color:#9fe3ff;font-size:.82rem;font-weight:bold}
-.producto h2{margin:8px 0 6px;color:#fff;font-size:1.35rem}
-.producto p{color:#d8e7ff;line-height:1.55;margin:0 0 10px}
-.datos{list-style:none;padding:0;margin:0 0 14px;color:#bfeaff;line-height:1.7;font-size:.95rem}
-.precio{font-size:1.65rem;font-weight:bold;color:#35bdfd;margin:auto 0 4px}
+.producto-visual{aspect-ratio:1/1;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font-size:1.55rem;font-weight:bold;color:#fff;background:var(--visual);border:1px solid var(--line)}
+body.tema-productos .producto-visual{color:#20312a}
+.etiqueta{align-self:flex-start;margin:14px 0 4px;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.82rem;font-weight:bold}
+.producto h2{margin:8px 0 6px;color:var(--ink);font-size:1.35rem}
+.producto p{color:var(--muted);line-height:1.55;margin:0 0 10px}
+.datos{list-style:none;padding:0;margin:0 0 14px;color:var(--muted);line-height:1.7;font-size:.95rem}
+.precio{font-size:1.65rem;font-weight:bold;color:var(--accent);margin:auto 0 4px}
 .producto .btn{text-align:center;background:#25d366;color:#052b16}
 .producto .btn:hover{background:#1eb85a}
-.confianza{max-width:1100px;margin:0 auto 90px;padding:24px;background:rgba(12,37,85,.92);border-radius:18px;text-align:center;position:relative;z-index:1}
-.confianza h2{color:#35bdfd;margin-top:0}
+.confianza{max-width:1100px;margin:0 auto 24px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;text-align:center;position:relative;z-index:1}
+.confianza h2{color:var(--accent);margin-top:0}
 .confianza-grid{display:grid;gap:14px}
-.confianza-grid div{background:#102a5c;border-radius:14px;padding:16px;line-height:1.55}
-.sin-resultados{display:none;text-align:center;color:#d8e7ff;padding:28px}
+.confianza-grid div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.55;color:var(--ink)}
+.sin-resultados{display:none;text-align:center;color:var(--muted);padding:28px}
+.firma-m13{max-width:1100px;margin:0 auto 90px;padding:14px;text-align:center;font-size:.85rem;color:var(--muted);background:transparent;border-radius:0}
+.firma-m13 a{color:var(--accent);font-weight:bold}
 .wa-fijo{display:none}
 @media(min-width:601px){.catalogo-grid{grid-template-columns:repeat(2,1fr)}.confianza-grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1024px){.catalogo-grid{grid-template-columns:repeat(3,1fr)}.catalogo-hero h1{font-size:3.4rem}}
