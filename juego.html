@@ -271,18 +271,6 @@
     .banner.show{ animation-duration:.01s; }
     .big-btn, .ctl{ transition:none; }
   }
-
-  .records{margin:16px auto 4px;max-width:520px;text-align:left}
-  .records h3{margin:0 0 8px;text-align:center;color:#ffd166;font-size:1rem;letter-spacing:.08em}
-  .records table{width:100%;border-collapse:collapse;font-size:.92rem}
-  .records th,.records td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left}
-  .records th{color:#57e6ff;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
-  .records td.num,.records th.num{text-align:right}
-  .records tr.nuevo td{color:#ffd166;font-weight:bold}
-  .records .vacio{text-align:center;color:#c9d6ff;padding:8px}
-  .nombre-piloto{display:block;max-width:520px;margin:14px auto 0;text-align:left;font-weight:bold}
-  .nombre-piloto input{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(87,230,255,.5);background:rgba(5,10,30,.85);color:#fff;font-size:1rem}
-  .records-nota{font-size:.8rem;color:#c9d6ff;text-align:center;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -345,8 +333,6 @@
           <button type="button" data-diff="normal" aria-pressed="true">Normal</button>
           <button type="button" data-diff="dificil" aria-pressed="false">Difícil</button>
         </div>
-        <label class="nombre-piloto">Tu nombre para el récord<input id="playerName" type="text" maxlength="24" placeholder="Escribe tu nombre" autocomplete="nickname"></label>
-        <div class="records"><h3>🏆 Récords en este dispositivo</h3><div id="recordsMenu"></div><p class="records-nota">Se ordenan por nivel alcanzado y luego por puntos.</p></div>
         <button class="big-btn" id="startBtn" type="button">▶ &nbsp;DESPEGAR</button>
       </div>
     </div>
@@ -370,12 +356,11 @@
         <p id="overText">Buen vuelo. La próxima vez la recuperamos entera.</p>
         <div class="results">
           <div><div class="r-label">Puntos</div><div class="r-value hl" id="resScore">0</div></div>
-          <div><div class="r-label">Tu mejor récord</div><div class="r-value" id="resBest">0</div></div>
+          <div><div class="r-label">Récord de la sesión</div><div class="r-value" id="resBest">0</div></div>
           <div><div class="r-label">Nivel alcanzado</div><div class="r-value" id="resLevel">1</div></div>
           <div><div class="r-label">Drones derribados</div><div class="r-value" id="resKills">0</div></div>
         </div>
         <div class="newbest" id="newBest" hidden>★ ¡Nuevo récord! ★</div>
-        <div class="records"><h3>🏆 Récords en este dispositivo</h3><div id="recordsOver"></div></div>
         <button class="big-btn" id="againBtn" type="button">JUGAR OTRA VEZ</button>
         <button class="ghost-btn" id="menuBtn" type="button">Volver al menú</button>
       </div>
@@ -749,35 +734,11 @@
     pauseOverlay.hidden = true;
     syncHUD();
   }
-
-  /* ---------------- Récords locales ---------------- */
-  var RECORDS_KEY='nebulaRemRecordsV1', NAME_KEY='nebulaRemPlayerName';
-  function loadRecords(){ try{ var r=JSON.parse(localStorage.getItem(RECORDS_KEY)||'[]'); return Array.isArray(r)?r:[]; }catch(e){ return []; } }
-  function saveRecords(r){ try{ localStorage.setItem(RECORDS_KEY,JSON.stringify(r)); }catch(e){} }
-  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-  function renderRecords(highlight){
-    var recs=loadRecords();
-    var html=recs.length?'<table><thead><tr><th>#</th><th>Nombre</th><th class="num">Nivel</th><th class="num">Puntos</th></tr></thead><tbody>'+
-      recs.map(function(r,i){ return '<tr'+(highlight===r.id?' class="nuevo"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td class="num">'+r.level+'</td><td class="num">'+Number(r.score).toLocaleString('es-MX')+'</td></tr>'; }).join('')+
-      '</tbody></table>':'<p class="vacio">Todavía no hay récords. ¡Sé el primero, piloto!</p>';
-    ['recordsMenu','recordsOver'].forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=html; });
-    if(recs.length) best=Math.max(best,recs[0].score);
-  }
-  function recordGame(){
-    var input=document.getElementById('playerName');
-    var name=(input&&input.value.trim())||'Piloto';
-    try{ localStorage.setItem(NAME_KEY,name); }catch(e){}
-    var entry={id:Date.now(),name:name.slice(0,24),level:level,score:score};
-    var recs=loadRecords(); recs.push(entry);
-    recs.sort(function(a,b){ return b.level-a.level || b.score-a.score; });
-    recs=recs.slice(0,10); saveRecords(recs); renderRecords(entry.id);
-    return recs.indexOf(entry)===0;
-  }
   function gameOver(){
     if (state === 'over') return;
     state = 'over';
-    var isBest = recordGame();
-    if (score > best) best = score;
+    var isBest = score > best;
+    if (isBest) best = score;
     document.getElementById('resScore').textContent = score.toLocaleString('es-MX');
     document.getElementById('resBest').textContent = best.toLocaleString('es-MX');
     document.getElementById('resLevel').textContent = level;
@@ -1421,8 +1382,6 @@
   /* ---------------- Arranque ---------------- */
   window.addEventListener('resize', resize);
   resize();
-  try{ var savedName=localStorage.getItem(NAME_KEY); if(savedName) document.getElementById('playerName').value=savedName; }catch(e){}
-  renderRecords(null);
   resetGame();
   state = 'menu';
   syncHUD();
