@@ -4,19 +4,19 @@ const configuracion = [
         id: "web",
         card: "web-card",
         pregunta: "pregunta-web",
-        telefono: "5215624638834"
+        telefono: "5215667331115"
     },
     {
         id: "diseno",
         card: "diseno-card",
         pregunta: "pregunta-diseno",
-        telefono: "5215624638834"
+        telefono: "5215667331115"
     },
     {
         id: "soporte",
         card: "soporte-card",
         pregunta: "pregunta-soporte",
-        telefono: "5215624638834"
+        telefono: "5215667331115"
     }
 ];
 
