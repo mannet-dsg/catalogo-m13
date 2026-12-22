@@ -10,6 +10,7 @@ Proyecto desarrollado completamente desde Termux en Android.
 - Git
 - GitHub
 - Termux
+- vs code
 
 ## Funciones
 
@@ -22,6 +23,6 @@ Proyecto desarrollado completamente desde Termux en Android.
 
 ## Estado
 
-Versión 3.0 (Estable)
+Versión 4.0 (Estable)
 
 Desarrollado por M13.
