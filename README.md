@@ -1,6 +1,6 @@
 # Soporte Digital M13
 
-Proyecto desarrollado completamente desde Termux en Android.
+Proyecto desarrollado completamente desde Termux en Android y Visual Studio Code.
 
 ## Tecnologías
 
